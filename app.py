@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 from flask_jwt_extended import JWTManager
 from main import create_app, db  # Import create_app and db from main
@@ -11,10 +12,12 @@ print("Current working directory", os.getcwd())
 
 # Create app using factory
 app = create_app()
-CORS(app)  # Enable CORS after app is created   
+CORS(app)  # Enable CORS after app is created
 
 # JWT Configuration (after app is created)
 app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY')
+# Long-lived token so a logged-in user stays logged in across browser restarts.
+app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(days=30)
 jwt = JWTManager(app)
 
 # Optional: Create DB tables

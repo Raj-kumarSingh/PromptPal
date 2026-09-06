@@ -15,7 +15,9 @@ class AppConfig:
 
     def load_config(self):
         """Load configuration from config.yaml"""
-        with open("config/config.yaml", 'r') as file:
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        config_path = os.path.join(project_root, "config", "config.yaml")
+        with open(config_path, 'r') as file:
             config = yaml.safe_load(file)
 
         # Replace API key placeholder with the actual value from environment variables
